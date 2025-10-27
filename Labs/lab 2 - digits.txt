@@ -1,0 +1,21 @@
+fun main() {
+    val number = 50734
+
+    val digitSum = sumDigits()
+    val digitCount = countDigits()
+    val signature = computeSignature()
+
+    println("Number: $number")
+    println("Digit Sum: $digitSum")
+    println("Digit Count: $digitCount")
+    println("Signature (Sum × Count): $signature")
+}
+
+fun sumDigits() {
+}
+
+fun countDigits() {
+}
+
+fun computeSignature() {
+}

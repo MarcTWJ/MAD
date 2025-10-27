@@ -1,0 +1,33 @@
+//Complete function safeCalculate() that:
+// - Safely accesses each variable.
+// - Validates that:
+//    - inputA and inputB are valid integers (non-null, convertible, can be negative).
+//    - inputOp is one four symbols: "+", "-", "*", or "/".
+//    - If the operation is division, inputB must not be zero.
+//    - If the operation is division, return as Double.
+// - Handles exceptions using try-catch.
+// - Returns a message:
+//    - "Result: [value]"
+//    - Or "Invalid input: [reason]" if any validation fails.
+// do not modify signature
+fun safeCalculate(inputA: String?, inputB: String?, inputOp: String?): String {
+    // complete function
+    return ""
+}
+
+fun main() {
+    // do not modify
+    println("1: ${safeCalculate("10", "5", "+")}")	// Result = 15
+    println("2: ${safeCalculate("20", "4", "-")}")	// Result = 16
+    println("3: ${safeCalculate("3", "7", "*")}")	// Result = 21
+    println("4: ${safeCalculate("100", "25", "/")}")// Result = 4.0
+    println("5: ${safeCalculate("8", "0", "/")}")	// cannot divide by zero
+    println("6: ${safeCalculate("abc", "5", "+")}")	// inputA not a valid number
+    println("7: ${safeCalculate("10", "xyz", "+")}")// inputB not a valid number
+    println("8: ${safeCalculate("10", "5", "%")}")	// unsupported operation
+    println("9: ${safeCalculate("10", "-5", " ")}")	// unsupported operation
+    println("9: ${safeCalculate("10", "-5", "+")}")	// Result = 5
+    println("10: ${safeCalculate(null, "5", "+")}")	// inputA not a valid number
+    println("11: ${safeCalculate("10", null, "+")}")// inputB not a valid number
+    println("12: ${safeCalculate("10", "5", null)}")// unsupported operation
+}
