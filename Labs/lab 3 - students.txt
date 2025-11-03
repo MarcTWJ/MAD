@@ -1,0 +1,74 @@
+val studentGrades = mutableMapOf<String, MutableMap<String, Char>>()
+
+fun main() {
+    studentGrades["Alice"] = mutableMapOf(
+        "English" to 'A',
+        "Maths" to 'C',
+        "Science" to 'B',
+        "History" to 'A'
+    )
+    studentGrades["Bob"] = mutableMapOf(
+        "English" to 'B',
+        "Maths" to 'A',
+        "Science" to 'F',
+        "Arts" to 'A'
+    )
+    studentGrades["Charlie"] = mutableMapOf(
+        "English" to 'B',
+        "Maths" to 'D',
+        "Science" to 'E',
+        "Literature" to 'A'
+    )
+    
+    //TODO: Complete the following functions:
+    getCharlieLiteratureGrade()
+    addCourseForBob()
+    removeCourseForAlice()
+    modifyGradeForCharlie()
+    printAllStudentsAndGrades()
+    printAverageGrades()
+    findFailingStudents()
+    printAllCoursesAvailable()
+    findArtsStudents()
+}
+
+fun getCharlieLiteratureGrade() {
+	// print Charlie's literature grade
+}
+
+fun addCourseForBob() {
+    // add Music (B) for Bob
+}
+
+fun removeCourseForAlice() {
+    // remove Science for Alice
+}
+
+fun modifyGradeForCharlie() {
+    // change Charlie's Maths to C grade
+}
+
+fun printAllStudentsAndGrades() {
+    // print all students and their grades
+}
+
+fun printAverageGrades() {
+    // with the given score scheme, print all student's grade average
+}    
+    
+fun findFailingStudents() {
+    // print all students that have an F in any course
+}
+
+fun printAllCoursesAvailable() {
+    // print all courses available without repeats
+}
+
+fun findArtsStudents() {
+    // find all students studying Arts
+}
+
+fun addNewStudent() {
+    // add new student David with the following grades:
+    // Chinese (A), Maths (A), History (A), Computing (A)
+}

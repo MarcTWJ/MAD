@@ -1,0 +1,82 @@
+//Complete the class Creature with the following properties:
+//    name: String
+//    type: String (e.g., "Dragon", "Phoenix")
+//    age: Int (default: 100) - must be a non negative number
+//    hasWings: Boolean (default: true) - print out a line to log when wings are changed
+//- use a primary constructor to initialise all properties
+//- add 2 secondary constructors
+//    1. takes only name and type, and sets default values for the rest.
+//    2. takes only name, and sets default values for all other properties.
+//- include an init that prints out:
+//    Creature initialized: [name] the [type], age [age], wings: [hasWings]
+//- has a companion object that returns a default dragon instance.
+//- has a printInfo that returns the information of the creature
+//e.g.:
+//		Name: Manny
+//		Type: Manticore
+//		Age: 123
+//		Has wings!        (if no wings, print "Has no wings..."" instead.) 
+// Create 3 creatures:
+// Draco the Dragon, age 400, with wings - create this using the companion object
+// Unknown the Unknown, age 200, without wings - create this using primary constructor
+// Ember the Phoenix, age 100, with wings - create this using a secondary constructor
+// Change unknown creature's wing status to true.
+// Change unknown creature's age to -1, catch and print an exception and change the age to 10 instead.
+// Print unknown creature's information
+class Creature (val name: String,
+                val type: String,
+                age: Int = 100,
+                hasWings: Boolean = true) {
+    // complete class
+    
+    var age: Int = age
+        set(value) {
+            require(value >= 0) { "Age must be non-negative" }
+            field = value
+        }
+        
+   var hasWings: Boolean = hasWings
+        get() = field
+        set(value) {
+            println("Wings status changed: $field to $value")
+            field = value
+        }
+        
+    val description: String
+        get() = "$name the $type, age $age, wings: $hasWings"
+    
+    constructor(name: String, type: String) : this(name, type, 100, true)
+    constructor(name: String) : this(name, "Unknown", 100, true)   
+    
+    companion object {
+        fun createDefaultDragon() = Creature ("Draco", "Dragon", 400, true)
+    }   
+    
+    init {
+        println("Creature initialized: $description")
+    }
+    
+    fun printInfo() {
+        println("""
+        Name: $name
+        Type: $type
+        Age: $age
+        ${ if (hasWings) "Has Wings!" else "Has no wings..." }
+        """.trimMargin())
+    }
+}
+
+fun main() {
+    // create objects
+    val dragon = Creature.createDefaultDragon()
+    val unknown = Creature("Unknown", "Unknown", 200, false)
+    val phoenix = Creature("Ember", "Phoenix")
+    unknown.hasWings = true
+    try {
+        unknown.age = -1
+    } catch (e:Exception) {
+        println("Failed because ${e.message}")
+        unknown.age = 10
+    }
+    unknown.printInfo()
+}

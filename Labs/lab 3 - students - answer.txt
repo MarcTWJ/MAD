@@ -1,0 +1,124 @@
+val studentGrades = mutableMapOf<String, MutableMap<String, Char>>()
+
+fun main() {
+    studentGrades["Alice"] = mutableMapOf(
+        "English" to 'A',
+        "Maths" to 'C',
+        "Science" to 'B',
+        "History" to 'A'
+    )
+    studentGrades["Bob"] = mutableMapOf(
+        "English" to 'B',
+        "Maths" to 'A',
+        "Science" to 'F',
+        "Arts" to 'A'
+    )
+    studentGrades["Charlie"] = mutableMapOf(
+        "English" to 'B',
+        "Maths" to 'D',
+        "Science" to 'E',
+        "Literature" to 'A'
+    )
+    
+    //TODO: Complete the following functions:
+    getCharlieLiteratureGrade()
+    addCourseForBob()
+    removeCourseForAlice()
+    modifyGradeForCharlie()
+    printAllStudentsAndGrades()
+    printAverageGrades()
+    findFailingStudents()
+    printAllCoursesAvailable()
+    findArtsStudents()
+}
+
+fun getCharlieLiteratureGrade() {
+	// print Charlie's literature grade
+    println("Charlie's Literature grade: ${studentGrades["Charlie"]?.get("Literature")}")
+}
+
+fun addCourseForBob() {
+    // add Music (B) for Bob
+    studentGrades["Bob"]?.put("Music", 'B')
+}
+
+fun removeCourseForAlice() {
+    // remove Science for Alice
+	studentGrades["Alice"]?.remove("Science")
+}
+
+fun modifyGradeForCharlie() {
+    // change Charlie's Maths to C grade
+    studentGrades["Charlie"]?.let {
+        it["Maths"] = 'C'
+    }
+}
+
+fun printAllStudentsAndGrades() {
+    // print all students and their grades
+    studentGrades.forEach {
+        println("${it.key}'s grades:")
+        it.value.forEach {
+            println(" - ${it.key}: ${it.value}")
+        }
+    }
+}
+
+fun printAverageGrades() {
+    // with the given score scheme, print all student's grade average
+    val gradePoints = mapOf('A' to 5, 'B' to 4, 'C' to 3, 'D' to 2, 'E' to 1, 'F' to 0)
+
+    val studentAverages = mutableListOf<String>()
+    studentGrades.forEach {
+        var total = 0
+        var count = 0
+        it.value.values.forEach {
+            total += gradePoints[it] ?: 0
+            count++
+        }
+        val avg = if (count > 0) total.toDouble() / count else 0.0
+        studentAverages.add("${it.key}: %.2f".format(avg))
+    }
+
+    println("Average grades:\n${studentAverages.joinToString("\n")}")
+}    
+    
+fun findFailingStudents() {
+    // print all students that have an F in any course
+    val failingStudents = studentGrades.filter {
+        it.value.containsValue('F')
+    }.map { it.key }
+
+    println("Students with failing grades: $failingStudents")
+}
+
+fun printAllCoursesAvailable() {
+    // print all courses available without repeats
+    val allCourses = mutableSetOf<String>()
+    studentGrades.forEach {
+        it.value.keys.forEach {
+            allCourses.add(it)
+        }
+    }
+    println("All unique courses: $allCourses")
+}
+
+fun findArtsStudents() {
+    // find all students studying Arts
+    val artsStudents = studentGrades.filter {
+        "Arts" in it.value.keys
+    }.map { it.key }
+
+    println("Students studying Arts: $artsStudents")
+}
+
+fun addNewStudent() {
+    // add new student David with the following grades:
+    // Chinese (A), Maths (A), History (A), Computing (A)
+    studentGrades["David"] = mutableMapOf(
+        "Chinese" to 'A',
+        "Maths" to 'C',
+        "History" to 'B',
+        "Computing" to 'A'
+    )
+}

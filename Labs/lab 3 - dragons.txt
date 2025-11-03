@@ -1,0 +1,20 @@
+//Complete the class Creature with the following properties:
+//    name: String
+//    type: String (e.g., "Dragon", "Phoenix")
+//    age: Int (default: 100)
+//    hasWings: Boolean (default: true)
+//- use a primary constructor to initialise all properties
+//- add 2 secondary constructors
+//    1. takes only name and type, and sets default values for the rest.
+//    2. takes only name, and sets default values for all other properties.
+//- include an init that prints out:
+//    Creature initialized: [name] the [type], age [age], wings: [hasWings]
+//- has a companion object that returns a default dragon instance.
+
+class Creature {
+    // complete class
+}
+
+fun main() {
+    // create objects
+}

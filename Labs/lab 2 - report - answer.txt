@@ -1,0 +1,24 @@
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.text.DecimalFormat
+
+fun main() {
+    val userName = "Alice"
+    val correctAnswers = 42
+    val totalQuestions = 50
+    val scorePercentage = (correctAnswers.toDouble() / totalQuestions) * 100
+
+    val formattedScore = DecimalFormat("##.00").format(scorePercentage)
+    val currentDateTime = LocalDateTime.now()
+    val formattedDate = currentDateTime.format(DateTimeFormatter.ofPattern("EEEE, MMMM dd, yyyy HH:mm"))
+
+    val report = """
+        |Report for $userName
+        |
+        |Score: ${correctAnswers} out of ${totalQuestions}
+        |Percentage: $formattedScore%
+        |Generated on: $formattedDate
+    """.trimMargin()
+
+    println(report)
+}

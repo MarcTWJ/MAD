@@ -1,0 +1,17 @@
+fun calculateBMI(height: String, weight: String): String {
+    val h = height.toDoubleOrNull()
+    val w = weight.toDoubleOrNull()
+    if (h != null && w != null && h > 0) {
+        val bmi = w / ((h / 100) * (h / 100))
+        val category = when {
+            bmi < 18.5 -> "Underweight"
+            bmi < 24.9 -> "Normal"
+            bmi < 29.9 -> "Overweight"
+            bmi < 39.9 -> "Obese"
+            else -> "Morbidly Obese"
+        }
+        return "BMI: %.2f\nCategory: %s".format(bmi, category)
+    } else {
+        return "Please enter valid height and weight."
+    }
+}
